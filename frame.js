@@ -60,10 +60,11 @@ if (!calm.matches && 'IntersectionObserver' in window) {
       if (!isIntersecting) continue;
       target.classList.remove('empty');
       observer.unobserve(target);
+      setTimeout(() => target.classList.add('seated'), 1300);
     }
   }, { threshold: 0.35 });
 
-  for (const plan of document.querySelectorAll('figure svg, .committees svg')) {
+  for (const plan of document.querySelectorAll('figure svg, .committees svg, .chamber svg')) {
     const seats = plan.querySelectorAll('[class^="seat"]');
     seats.forEach((seat, i) => seat.style.setProperty('--wait', `${Math.round((i / seats.length) * 700)}ms`));
     plan.classList.add('plan', 'empty');
