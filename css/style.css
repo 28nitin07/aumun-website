@@ -275,11 +275,20 @@ address { font-style: normal; }
 .social a { display: inline-block; padding-block: 8px; font: 500 1.0625rem/1.4 var(--sans); }
 
 /* Footer */
-.footer { background: var(--footer); color: #c9ced6; font: 400 1rem/1.6 var(--sans); }
-.footer .wrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px; padding-block: 64px 40px; }
-.footer strong { display: block; margin-bottom: 8px; color: var(--white); font-size: 1.25rem; font-stretch: 90%; }
+.footer { position: relative; overflow: clip; background: var(--footer); border-top: 6px solid var(--crimson); color: #c9ced6; font: 400 1rem/1.6 var(--sans); }
+/* Two speakers and a room of delegates, faint behind the text */
+.footer::before {
+  content: ""; position: absolute; inset: 0; opacity: 0.24; pointer-events: none;
+  background: url("../assets/debate.svg") center bottom / clamp(1000px, 100%, 1360px) auto no-repeat;
+}
+.footer .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px; padding-block: 72px 28px; }
+.footer strong { display: block; margin-bottom: 20px; color: var(--white); font: 800 clamp(2.25rem, 4.6vw, 3.75rem)/1 var(--sans); font-stretch: 78%; letter-spacing: -0.01em; }
+.footer address { max-width: 34ch; }
+.footer p { margin-top: 8px; }
 .footer a { color: var(--white); font: inherit; text-decoration-color: #7b828e; }
-.footer .copyright { grid-column: 1 / -1; color: #a3aab5; }
+.small-print { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; margin-top: clamp(96px, 15vw, 200px); }
+.small-print p { margin: 0 auto 0 0; }
+.small-print a { padding-block: 6px; }
 
 @media (max-width: 1240px) {
   .floor { position: relative; margin-top: -13%; }
@@ -311,7 +320,12 @@ address { font-style: normal; }
   .placard::after { top: 64px; }
   .committees a { grid-template-columns: minmax(0, 1fr) minmax(0, 112px); gap: 16px; padding: 20px; }
   .committees strong { font-size: 1.875rem; }
-  .facts > div, .footer .wrap { grid-template-columns: minmax(0, 1fr); }
+  .facts > div { grid-template-columns: minmax(0, 1fr); }
+  .footer .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; padding-top: 56px; }
+  .footer .wrap > :first-child { grid-column: 1 / -1; }
+  .footer::before { background-size: 760px auto; background-position: left -64px bottom; }
+  .small-print { margin-top: 110px; }
+  .small-print p { width: 100%; }
 }
 
 @media (max-width: 360px) {
