@@ -14,6 +14,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=Source+Serif+4:opsz,wght@8..60,400..700&amp;display=swap">
     <link rel="stylesheet" href="../css/style.css">
+    <script>
+        // Runs before the page paints, so the chosen theme never flashes.
+        (function (root) {
+            var saved;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
+            var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.theme = dark ? 'dark' : 'light';
+            root.classList.add('js');
+        })(document.documentElement);
+    </script>
+    <script type="speculationrules">
+        {"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
+    </script>
     <script src="../frame.js" defer></script>
 </head>
 <body>
@@ -30,6 +43,9 @@
                 <a href="../pages/sponsorship.html" aria-current="page">Sponsorship</a>
                 <a href="../pages/contact.html">Contact</a>
             </nav>
+            <button class="theme-button" type="button" aria-label="Dark mode" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+            </button>
         </div>
     </header>
 
