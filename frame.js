@@ -21,9 +21,8 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-// Light and dark. Follows the device until the visitor picks one.
+// Light by default. A visitor can switch to dark, and the choice is remembered.
 const themeButton = document.querySelector('.theme-button');
-const deviceDark = matchMedia('(prefers-color-scheme: dark)');
 
 function savedTheme() {
   try { return localStorage.getItem('theme'); } catch { return null; }
@@ -44,10 +43,6 @@ themeButton.addEventListener('click', () => {
   } else {
     setTheme(next);
   }
-});
-
-deviceDark.addEventListener('change', () => {
-  if (!savedTheme()) setTheme(deviceDark.matches ? 'dark' : 'light');
 });
 
 // Another tab changed the theme, or the page came back from the back button cache
