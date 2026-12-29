@@ -230,6 +230,11 @@ address { font-style: normal; }
 .plain-list li + li { margin-top: 6px; }
 .plain-list a { display: inline-block; padding-block: 6px; font: 500 1.125rem/1.4 var(--sans); }
 
+/* Social icons: Tabler Icons, MIT licence. Black lines on light, white on dark and crimson. */
+.plain-list .with-icon, .social .with-icon { display: inline-flex; align-items: center; gap: 10px; }
+.icon { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.crimson .icon, .footer .icon { stroke: var(--white); }
+
 /* Contact: the campus and the roads around it, drawn from OpenStreetMap data */
 .map { display: block; background: var(--land); }
 .map svg { min-height: 370px; }
